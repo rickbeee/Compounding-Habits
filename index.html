@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Compounding Habits — Daily Quotes, Tiny Wins, Big Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="compoundingHabits.css">
+</head>
+
+<body>
+
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <a class="logo" href="#hero" aria-label="Compounding Habits home">
+                <img src="download.svg" alt="Compounding Habits logo" />
+                <span class="logo-word">Compounding <strong>Habits</strong></span>
+            </a>
+
+            <!-- Mobile toggle -->
+            <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+                <span class="sr-only">Toggle navigation</span> ☰
+            </button>
+
+            <nav id="primary-nav" class="site-nav" role="navigation">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#habits">Habits</a></li>
+                    <li><a href="#challenge">Challenge</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#wallpapers">Wallpapers</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                </ul>
+                <a class="btn btn-primary header-cta" href="#newsletter">Get Daily Boost</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Backdrop for mobile nav -->
+    <div class="nav-backdrop" hidden></div>
+
+    <main id="main">
+        <!-- Hero -->
+        <section id="hero" class="section hero" aria-labelledby="quote-title">
+            <div class="container hero-inner">
+                <div>
+                    <h2 id="quote-title">Quote of the Day</h2>
+                    <blockquote class="quote">
+                        <p id="quote-text">“You only fail when you stop trying.”</p>
+                        <footer id="quote-author">— Unknown</footer>
+                    </blockquote>
+                    <button id="new-quote" class="btn btn-primary">New Quote</button>
+                    <button id="copy-quote" class="btn btn-ghost">Copy</button>
+                    <span id="copy-toast" role="status" aria-live="polite"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits -->
+        <section id="habits" class="section" aria-labelledby="habits-title">
+            <div class="container">
+                <h2 id="habits-title">Tiny Habits Tracker</h2>
+                <form id="habit-form" class="habit-grid" aria-describedby="habit-help">
+                    <label class="habit-item"><input type="checkbox" name="train"> <span>Train</span></label>
+                    <label class="habit-item"><input type="checkbox" name="read"> <span>Read</span></label>
+                    <label class="habit-item"><input type="checkbox" name="journal"> <span>Journal</span></label>
+                    <label class="habit-item"><input type="checkbox" name="walk"> <span>Walk</span></label>
+                </form>
+                <div id="habit-help" class="habit-footer">
+                    <p>Streak: <strong id="streak-count">0</strong> days</p>
+                    <button id="reset-habits" class="btn btn-danger btn-sm" type="button">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenge -->
+        <section id="challenge" class="section" aria-labelledby="challenge-title">
+            <div class="container">
+                <h2 id="challenge-title">Daily Challenge</h2>
+                <p class="muted">Tap a meditation to reveal the steps.</p>
+
+                <!-- Accordion -->
+                <div class="accordion" id="meditation-accordion">
+                    <!-- Item 1 -->
+                    <div class="accordion-item">
+                        <button class="meditation-toggle" aria-expanded="false" aria-controls="med-1" id="med-1-btn">
+                            Box Breathing (4–4–4–4)
+                        </button>
+                        <div id="med-1" class="meditation-content" role="region" aria-labelledby="med-1-btn" hidden>
+                            <ol class="meditation-steps">
+                                <li>Inhale through the nose for 4 seconds.</li>
+                                <li>Hold your breath for 4 seconds.</li>
+                                <li>Exhale through the mouth for 4 seconds.</li>
+                                <li>Hold empty lungs for 4 seconds; repeat 4 rounds.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="accordion-item">
+                        <button class="meditation-toggle" aria-expanded="false" aria-controls="med-2" id="med-2-btn">
+                            Calm Exhale (4–2–6)
+                        </button>
+                        <div id="med-2" class="meditation-content" role="region" aria-labelledby="med-2-btn" hidden>
+                            <ol class="meditation-steps">
+                                <li>Inhale gently for 4 seconds.</li>
+                                <li>Hold for 2 seconds, relax shoulders.</li>
+                                <li>Long exhale for 6 seconds; repeat 6–8 rounds.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="accordion-item">
+                        <button class="meditation-toggle" aria-expanded="false" aria-controls="med-3" id="med-3-btn">
+                            4–7–8 Focus Breath
+                        </button>
+                        <div id="med-3" class="meditation-content" role="region" aria-labelledby="med-3-btn" hidden>
+                            <ol class="meditation-steps">
+                                <li>Inhale through the nose for 4 seconds.</li>
+                                <li>Hold your breath for 7 seconds.</li>
+                                <li>Exhale slowly through the mouth for 8 seconds; repeat 4 rounds.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Your existing timer -->
+                <div class="timer">
+                    <div id="timer-display" class="timer-display">02:00</div>
+                    <div class="timer-actions">
+                        <button id="timer-start" class="btn btn-primary" type="button">Start</button>
+                        <button id="timer-pause" class="btn btn-ghost" type="button">Pause</button>
+                        <button id="timer-reset" class="btn btn-ghost" type="button">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+    <!--Blog-->
+    <!-- Blog -->
+<section id="blog" class="section" aria-labelledby="blog-title">
+  <div class="container">
+    <h2 id="blog-title">Insights & Reflections</h2>
+    <p class="muted">Click a title to read more.</p>
+
+    <div class="blog-accordion" id="blog-accordion">
+
+      <!-- Post 1 -->
+      <article class="blog-item">
+        <button class="blog-toggle" aria-expanded="false" aria-controls="blog-1" id="blog-1-btn">
+          Small Daily Steps, Big Long-Term Gains
+        </button>
+        <div id="blog-1" class="blog-content" role="region" aria-labelledby="blog-1-btn" hidden>
+          <p>
+            We tend to overestimate what can be done in the short term, but underestimate what can
+            be achieved in the long term. The secret lies not in radical overnight change, but in the
+            slow accumulation of tiny improvements. Imagine committing just 20 minutes a day to a new
+            skill. At first, progress feels almost invisible. Days blend together, and the results
+            seem underwhelming. But give it six months and suddenly you realize you’ve read six books,
+            coded dozens of mini-projects, or run hundreds of kilometers. What once felt impossible
+            begins to feel inevitable.
+          </p>
+          <p>
+            This compounding effect is everywhere. A small saving invested each month grows into a
+            financial cushion. A habit of daily gratitude reshapes your outlook. A few pushups each
+            morning build surprising strength over time. The beauty is that none of these require
+            massive effort on any single day — but the consistency transforms who you are. The
+            challenge is patience. In a world conditioned for instant gratification, we forget that
+            time is our ally. Compounding only works if you give it years, not days.
+          </p>
+          <p>
+            The lesson: trust the process of small daily actions. Anchor yourself to the belief that
+            even when progress is invisible, the trajectory is changing. Ask yourself: if I repeat
+            this action for 1 year, 3 years, 5 years — who will I become? The answer is always
+            greater than you imagine. Long-term change is built on short-term consistency, and that
+            is where the true magic of habits lives.
+          </p>
+        </div>
+      </article>
+
+      <!-- Post 2 -->
+      <article class="blog-item">
+        <button class="blog-toggle" aria-expanded="false" aria-controls="blog-2" id="blog-2-btn">
+          The Hidden Power of Environment
+        </button>
+        <div id="blog-2" class="blog-content" role="region" aria-labelledby="blog-2-btn" hidden>
+          <p>
+            People often assume that willpower is the key to building habits. In reality, environment
+            is the invisible hand that shapes behavior. If your phone is next to your bed, you’ll
+            check it first thing in the morning. If your running shoes are by the door, you’re far
+            more likely to exercise. Willpower fluctuates, but environment is constant — it quietly
+            nudges your actions every single day.
+          </p>
+          <p>
+            By designing your environment, you design your future. Want to read more? Place a book on
+            your pillow so it’s the last thing you touch at night. Want to eat healthier? Keep fruit
+            on the counter and hide junk food out of sight. Want to study? Set up a dedicated space
+            free of distractions. The smallest adjustments to your surroundings compound into massive
+            lifestyle changes. Your environment should make the right choice the easy choice.
+          </p>
+          <p>
+            The truth is we become products of the spaces we inhabit. Every object around you is a
+            silent vote for the person you are becoming. Rearranging your environment isn’t decoration,
+            it’s transformation. If you want to change who you are tomorrow, change what surrounds you
+            today.
+          </p>
+        </div>
+      </article>
+
+      <!-- Post 3 -->
+      <article class="blog-item">
+        <button class="blog-toggle" aria-expanded="false" aria-controls="blog-3" id="blog-3-btn">
+          Momentum Over Motivation
+        </button>
+        <div id="blog-3" class="blog-content" role="region" aria-labelledby="blog-3-btn" hidden>
+          <p>
+            We often wait for motivation to strike before taking action. But motivation is unreliable
+            — it comes and goes like the weather. Momentum, on the other hand, is created by starting.
+            Once you begin, even with the smallest action, energy builds. Action creates clarity, and
+            clarity creates confidence. Motivation isn’t the spark, it’s the byproduct of momentum.
+          </p>
+          <p>
+            Consider someone who wants to write a book. Waiting for inspiration means weeks of empty
+            pages. But writing just 100 words each day leads to 36,000 words in a year — more than
+            enough for a manuscript. The act of starting, even imperfectly, builds the rhythm. Each
+            day you repeat the process, the resistance shrinks. Soon, the habit carries you forward,
+            even on days when you feel uninspired.
+          </p>
+          <p>
+            The real key is lowering the barrier to entry. Don’t wait for the perfect mood or the
+            perfect setup. Start with two minutes. Open the notebook. Put on your shoes. Once you’re
+            moving, momentum does the heavy lifting. Over time, momentum compounds — and the results
+            follow.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+        <!-- Wallpapers -->
+        <section id="wallpapers" class="section" aria-labelledby="wallpapers-title">
+            <div class="container">
+                <h2 id="wallpapers-title">Wallpapers</h2>
+                <div class="card-grid">
+                    <article class="card"><img src="https://picsum.photos/600/338?1" alt="Minimal gradient wallpaper">
+                        <div class="card-body"><a class="btn btn-ghost btn-sm" href="https://picsum.photos/1920/1080?1"
+                                download>Download</a></div>
+                    </article>
+                    <article class="card"><img src="https://picsum.photos/600/338?2" alt="Soft blue abstract wallpaper">
+                        <div class="card-body"><a class="btn btn-ghost btn-sm" href="https://picsum.photos/1920/1080?2"
+                                download>Download</a></div>
+                    </article>
+                    <article class="card"><img src="https://picsum.photos/600/338?3" alt="Emerald shapes wallpaper">
+                        <div class="card-body"><a class="btn btn-ghost btn-sm" href="https://picsum.photos/1920/1080?3"
+                                download>Download</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section id="newsletter" class="section" aria-labelledby="newsletter-title">
+            <div class="container">
+                <h2 id="newsletter-title">Subscribe To Our Newsletter</h2>
+                <form id="newsletter-form" class="newsletter-form" action="#" method="post" novalidate>
+                    <label for="email" class="sr-only">Email address</label>
+                    <input id="email" type="email" placeholder="you@example.com" required>
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+                <p id="newsletter-status" class="form-status" role="status" aria-live="polite"></p>
+                <p class="form-note muted">No spam. Unsubscribe anytime.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            © <span id="year"></span> Compounding Habits
+        </div>
+    </footer>
+
+    <script src="compoundingHabits.js" defer></script>
+    <!-- Scroll to top button -->
+<button id="scrollTopBtn" aria-label="Scroll to top">
+  ↑
+</button>
+
+</body>
+
+</html>
